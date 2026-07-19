@@ -1,0 +1,620 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Samuel Madu — Backend Engineer &amp; Technical Support Specialist</title>
+<meta name="description" content="Backend engineer and technical support specialist based in Abuja, Nigeria. Node.js, Java, AWS — and the person who keeps it running at scale." />
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+  :root {
+    --bg: #0B1220;
+    --bg-alt: #0E1728;
+    --surface: #111C30;
+    --border: #22314C;
+    --border-soft: #1A283F;
+    --text: #E9EEF7;
+    --text-muted: #93A0B8;
+    --text-faint: #5C6A83;
+    --teal: #33D9C9;
+    --teal-dim: #1E8A80;
+    --amber: #F0A742;
+    --amber-dim: #9C6B22;
+    --font-display: 'Space Grotesk', 'Segoe UI', sans-serif;
+    --font-body: 'IBM Plex Sans', 'Segoe UI', sans-serif;
+    --font-mono: 'IBM Plex Mono', 'Courier New', monospace;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-body); line-height: 1.5; }
+  img, svg { display: block; }
+  a { color: inherit; }
+  ::selection { background: rgba(51,217,201,0.2); color: var(--text); }
+  :focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; border-radius: 2px; }
+
+  @keyframes pulseDot { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+  .pulse-dot { animation: pulseDot 2s ease-in-out infinite; display: inline-block; border-radius: 50%; }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+
+  .container { max-width: 1152px; margin: 0 auto; padding: 0 24px; }
+  .icon { flex-shrink: 0; }
+
+  /* reveal-on-scroll */
+  .reveal { opacity: 0; transform: translateY(20px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .d1 { transition-delay: .08s; } .d2 { transition-delay: .16s; } .d3 { transition-delay: .24s; }
+  .d4 { transition-delay: .32s; } .d5 { transition-delay: .4s; } .d6 { transition-delay: .48s; } .d7 { transition-delay: .56s; }
+
+  /* nav */
+  header.site-nav {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(11,18,32,0.9); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border-soft);
+  }
+  .nav-row { display: flex; align-items: center; justify-content: space-between; padding: 16px 24px; }
+  .logo { font-family: var(--font-mono); font-size: 15px; text-decoration: none; color: var(--text); letter-spacing: .02em; }
+  .logo span { color: var(--teal); }
+  .nav-links { display: none; align-items: center; gap: 32px; }
+  .nav-link { color: var(--text-muted); text-decoration: none; font-size: 14px; transition: color .2s ease; }
+  .nav-link:hover { color: var(--text); }
+  .nav-cta-desktop { display: none; }
+  .menu-btn { background: none; border: none; color: var(--text); cursor: pointer; padding: 4px; }
+  .mobile-menu { display: none; flex-direction: column; gap: 4px; padding: 4px 24px 20px; border-top: 1px solid var(--border-soft); }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a { padding-top: 12px; }
+
+  @media (min-width: 768px) {
+    .nav-links { display: flex; }
+    .nav-cta-desktop { display: inline-flex; }
+    .menu-btn { display: none; }
+  }
+
+  /* buttons */
+  .cta-primary {
+    background: var(--teal); color: #06231F; font-weight: 600; border-radius: 8px;
+    padding: 12px 22px; display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
+    font-size: 14px; transition: transform .18s ease, box-shadow .18s ease; border: none; cursor: pointer;
+    font-family: var(--font-body);
+  }
+  .cta-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(51,217,201,0.2); }
+  .cta-secondary {
+    border: 1px solid var(--border); color: var(--text); border-radius: 8px;
+    padding: 12px 22px; display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
+    font-size: 14px; transition: border-color .18s ease, background .18s ease; background: transparent; cursor: pointer;
+    font-family: var(--font-body);
+  }
+  .cta-secondary:hover { border-color: var(--teal); background: var(--surface); }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 36px; }
+
+  /* eyebrow */
+  .eyebrow { display: flex; align-items: center; gap: 8px; margin-bottom: 16px; font-family: var(--font-mono); font-size: 12px; letter-spacing: .18em; color: var(--text-faint); text-transform: uppercase; }
+  .eyebrow.teal { color: var(--teal); }
+  .eyebrow.amber { color: var(--amber); }
+  .eyebrow-rule { width: 16px; height: 1px; background: currentColor; display: inline-block; }
+  .section-title { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.6rem, 3vw, 2.1rem); line-height: 1.25; }
+
+  /* hero */
+  section.hero {
+    position: relative; overflow: hidden;
+    background-image: linear-gradient(rgba(26,40,63,0.35) 1px, transparent 1px), linear-gradient(90deg, rgba(26,40,63,0.35) 1px, transparent 1px);
+    background-size: 42px 42px; background-position: center top;
+  }
+  .hero-glow {
+    position: absolute; inset: 0;
+    background: radial-gradient(circle at 20% 10%, rgba(30,138,128,0.13), transparent 45%), radial-gradient(circle at 85% 30%, rgba(156,107,34,0.1), transparent 45%);
+  }
+  .hero-inner { position: relative; padding: 64px 0 80px; display: grid; grid-template-columns: 1fr; gap: 56px; align-items: center; }
+  @media (min-width: 768px) { .hero-inner { grid-template-columns: 1fr 1fr; padding: 96px 0 112px; } }
+
+  .kicker { display: flex; align-items: center; gap: 8px; margin-bottom: 24px; font-family: var(--font-mono); font-size: 12px; color: var(--teal); letter-spacing: .1em; }
+  .kicker .dot { width: 7px; height: 7px; background: var(--teal); }
+  h1.name { font-family: var(--font-display); font-weight: 700; font-size: clamp(2.4rem, 5vw, 3.6rem); line-height: 1.05; letter-spacing: -0.02em; margin: 0; }
+  p.tagline { font-family: var(--font-display); font-weight: 500; font-size: clamp(1.15rem, 2.4vw, 1.5rem); color: var(--text); margin: 18px 0 0; line-height: 1.4; }
+  p.hero-copy { color: var(--text-muted); font-size: 15.5px; line-height: 1.7; margin-top: 18px; max-width: 480px; }
+
+  /* status panel */
+  .status-panel { position: relative; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); padding: 24px; }
+  .corner-tl { position: absolute; top: -1px; left: -1px; width: 16px; height: 16px; border-top: 2px solid var(--teal); border-left: 2px solid var(--teal); border-top-left-radius: 4px; }
+  .corner-br { position: absolute; bottom: -1px; right: -1px; width: 16px; height: 16px; border-bottom: 2px solid var(--amber); border-right: 2px solid var(--amber); border-bottom-right-radius: 4px; }
+  .status-header { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border-soft); padding-bottom: 14px; margin-bottom: 18px; }
+  .status-header .label { font-family: var(--font-mono); font-size: 12px; letter-spacing: .14em; color: var(--text-faint); }
+  .status-header .live { display: flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 11.5px; color: var(--teal); }
+  .status-header .live .dot { width: 6px; height: 6px; background: var(--teal); }
+  .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .stat-value { font-family: var(--font-display); font-weight: 700; font-size: 26px; color: var(--text); }
+  .stat-label { font-size: 12.5px; color: var(--text-muted); margin-top: 4px; line-height: 1.4; }
+  .stat-note { font-family: var(--font-mono); font-size: 10.5px; color: var(--text-faint); margin-top: 3px; }
+  .status-footer { margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--border-soft); font-family: var(--font-mono); font-size: 11px; color: var(--text-faint); }
+
+  /* build/operate strip */
+  .bo-strip { border-top: 1px solid var(--border-soft); border-bottom: 1px solid var(--border-soft); background: var(--bg-alt); }
+  .bo-inner { padding: 32px 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; text-align: center; }
+  @media (min-width: 768px) { .bo-inner { flex-direction: row; gap: 48px; text-align: left; } }
+  .bo-side { display: flex; align-items: center; gap: 20px; }
+  .bo-side.build { color: var(--teal); }
+  .bo-side.operate { color: var(--amber); }
+  .bo-label { font-family: var(--font-mono); font-size: 12px; letter-spacing: .12em; }
+  .bo-mid { color: var(--text-faint); font-family: var(--font-mono); font-size: 12px; }
+
+  /* about */
+  section.about { padding: 96px 0; display: grid; grid-template-columns: 1fr; gap: 56px; }
+  @media (min-width: 768px) { section.about { grid-template-columns: 1fr 1.3fr; padding: 112px 0; } }
+  .about-body p { color: var(--text-muted); font-size: 15.5px; line-height: 1.8; margin: 0 0 18px; }
+  .pull-quote { margin-top: 26px; padding-left: 18px; border-left: 2px solid var(--teal); }
+  .pull-quote p { font-family: var(--font-display); font-size: 17px; color: var(--text); font-weight: 500; line-height: 1.5; margin: 0; }
+
+  /* experience */
+  section.experience { background: var(--bg-alt); border-top: 1px solid var(--border-soft); border-bottom: 1px solid var(--border-soft); padding: 96px 0; }
+  @media (min-width: 768px) { section.experience { padding: 112px 0; } }
+  .timeline { position: relative; margin-top: 50px; }
+  .timeline::before { content: ""; position: absolute; left: 7px; top: 6px; bottom: 6px; width: 1px; background: var(--border-soft); }
+  .tl-item { position: relative; padding-left: 40px; padding-bottom: 48px; }
+  .tl-item:last-child { padding-bottom: 0; }
+  .tl-dot { position: absolute; left: 0; top: 5px; width: 16px; height: 16px; border-radius: 50%; background: var(--bg-alt); border: 2px solid var(--teal); }
+  .tl-dot.operate { border-color: var(--amber); }
+  .tl-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; margin-bottom: 6px; }
+  .tl-date { font-family: var(--font-mono); font-size: 12.5px; color: var(--teal); }
+  .tl-date.operate { color: var(--amber); }
+  .tag-pill {
+    border: 1px solid var(--border); background: var(--surface); color: var(--text-muted);
+    font-family: var(--font-mono); font-size: 11px; padding: 4px 10px; border-radius: 999px; white-space: nowrap;
+  }
+  .tag-pill.build { border-color: rgba(51,217,201,0.35); color: var(--teal); }
+  .tag-pill.operate { border-color: rgba(240,167,66,0.35); color: var(--amber); }
+  .tl-role { font-family: var(--font-display); font-weight: 600; font-size: 18px; color: var(--text); margin: 0; }
+  .tl-org { color: var(--text-faint); font-size: 13.5px; margin: 2px 0 8px; }
+  .tl-desc { color: var(--text-muted); font-size: 14.5px; line-height: 1.7; max-width: 640px; margin: 0; }
+
+  /* skills */
+  section.skills { padding: 96px 0; }
+  @media (min-width: 768px) { section.skills { padding: 112px 0; } }
+  .skills-grid { display: grid; grid-template-columns: 1fr; gap: 40px; margin-top: 44px; }
+  @media (min-width: 768px) { .skills-grid { grid-template-columns: 1fr 1fr; } }
+  .skills-head { display: flex; align-items: center; gap: 8px; margin-bottom: 20px; font-family: var(--font-mono); font-size: 12.5px; letter-spacing: .1em; }
+  .skills-head.build { color: var(--teal); }
+  .skills-head.operate { color: var(--amber); }
+  .pill-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  @media (min-width: 480px) { .pill-grid { grid-template-columns: 1fr 1fr; } }
+  .skill-pill { border: 1px solid var(--border-soft); border-radius: 8px; padding: 10px 14px; font-size: 13.5px; color: var(--text); background: var(--bg-alt); }
+
+  /* projects */
+  section.projects { background: var(--bg-alt); border-top: 1px solid var(--border-soft); border-bottom: 1px solid var(--border-soft); padding: 96px 0; }
+  @media (min-width: 768px) { section.projects { padding: 112px 0; } }
+  .proj-grid { display: grid; grid-template-columns: 1fr; gap: 24px; margin-top: 44px; }
+  @media (min-width: 768px) { .proj-grid { grid-template-columns: 1fr 1fr; } }
+  .proj-card { border: 1px solid var(--border); background: var(--surface); border-radius: 14px; padding: 26px; transition: border-color .25s ease, transform .25s ease; display: flex; flex-direction: column; height: 100%; }
+  .proj-card:hover { border-color: var(--teal-dim); transform: translateY(-3px); }
+  .proj-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+  .proj-title { font-family: var(--font-display); font-weight: 600; font-size: 18.5px; color: var(--text); margin: 0; }
+  .proj-meta { font-family: var(--font-mono); font-size: 12px; color: var(--teal); margin-top: 4px; }
+  .proj-desc { color: var(--text-muted); font-size: 14px; line-height: 1.7; margin-top: 12px; flex-grow: 1; }
+  .proj-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+  .proj-foot { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border-soft); font-size: 12px; color: var(--text-faint); font-family: var(--font-mono); }
+
+  /* credentials */
+  section.credentials { padding: 96px 0; display: grid; grid-template-columns: 1fr; gap: 64px; }
+  @media (min-width: 768px) { section.credentials { grid-template-columns: 1fr 1fr; padding: 112px 0; } }
+  .cred-title { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.4rem, 2.6vw, 1.8rem); margin: 0 0 26px; }
+  .cred-list { display: flex; flex-direction: column; gap: 20px; }
+  .cred-row { display: flex; gap: 16px; }
+  .cred-row .icon { margin-top: 3px; color: var(--text-faint); }
+  .cred-name { font-size: 14.5px; color: var(--text); font-weight: 500; }
+  .cred-org { font-size: 13px; color: var(--text-muted); margin-top: 2px; }
+  .cred-note { font-family: var(--font-mono); font-size: 11.5px; color: var(--text-faint); margin-top: 2px; }
+  .cred-desc { font-size: 13px; color: var(--text-muted); margin-top: 3px; line-height: 1.6; }
+
+  /* contact */
+  section.contact { border-top: 1px solid var(--border-soft); background: var(--bg-alt); }
+  .contact-inner { padding: 96px 0; }
+  @media (min-width: 768px) { .contact-inner { padding: 112px 0; } }
+  h2.contact-title { font-family: var(--font-display); font-weight: 700; font-size: clamp(2rem, 4vw, 2.8rem); max-width: 620px; line-height: 1.2; margin: 0; }
+  p.contact-copy { color: var(--text-muted); font-size: 15.5px; line-height: 1.7; margin-top: 16px; max-width: 520px; }
+  .contact-details { display: flex; flex-wrap: wrap; gap: 16px 32px; margin-top: 40px; font-family: var(--font-mono); font-size: 13px; color: var(--text-faint); }
+  .contact-details span { display: flex; align-items: center; gap: 8px; }
+  .footer-bar { border-top: 1px solid var(--border-soft); }
+  .footer-row { padding: 24px 0; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 12px; font-family: var(--font-mono); font-size: 11.5px; color: var(--text-faint); }
+  @media (min-width: 768px) { .footer-row { flex-direction: row; } }
+</style>
+</head>
+<body>
+
+<header class="site-nav">
+  <div class="nav-row container">
+    <a href="#top" class="logo">samuel<span>.</span>madu</a>
+    <nav class="nav-links">
+      <a href="#about" class="nav-link">About</a>
+      <a href="#experience" class="nav-link">Experience</a>
+      <a href="#projects" class="nav-link">Projects</a>
+      <a href="#credentials" class="nav-link">Credentials</a>
+      <a href="#contact" class="nav-link">Contact</a>
+    </nav>
+    <a href="#contact" class="cta-secondary nav-cta-desktop" style="padding:8px 16px;">Get in touch</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileMenu">
+      <svg id="menuIconOpen" class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      <svg id="menuIconClose" class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" style="display:none;"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#about" class="nav-link">About</a>
+    <a href="#experience" class="nav-link">Experience</a>
+    <a href="#projects" class="nav-link">Projects</a>
+    <a href="#credentials" class="nav-link">Credentials</a>
+    <a href="#contact" class="nav-link">Contact</a>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="hero-glow"></div>
+  <div class="container hero-inner">
+    <div class="reveal visible">
+      <div class="kicker"><span class="dot pulse-dot"></span>Open to remote roles — backend &amp; technical support</div>
+      <h1 class="name">Samuel Madu</h1>
+      <p class="tagline">I ship the backend. Then I'm the one on call when it breaks.</p>
+      <p class="hero-copy">Three years split between writing the code and cleaning up when code — mine or someone else's — goes sideways in production. Right now I run technical support for a government learning platform with 90,000+ users, and take backend contracts in Node.js, Java, and AWS on the side. Most engineers hand off to support. I've done both jobs.</p>
+      <div class="btn-row">
+        <a href="mailto:samigolden@outlook.com" class="cta-primary">Email me
+          <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+        </a>
+        <a href="https://linkedin.com/in/samuelmadu" target="_blank" rel="noreferrer" class="cta-secondary">
+          <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="7" y1="10" x2="7" y2="17"/><circle cx="7" cy="6.5" r="1"/><path d="M11 17v-4.5c0-1.5 1-2.5 2.5-2.5s2.5 1 2.5 2.5V17"/><line x1="11" y1="10" x2="11" y2="17"/></svg>
+          Connect on LinkedIn
+        </a>
+      </div>
+    </div>
+
+    <div class="reveal visible d2">
+      <div class="status-panel">
+        <span class="corner-tl"></span><span class="corner-br"></span>
+        <div class="status-header">
+          <span class="label">SYSTEM STATUS</span>
+          <span class="live"><span class="dot pulse-dot"></span>OPERATIONAL</span>
+        </div>
+        <div class="stat-grid">
+          <div><div class="stat-value">90,000+</div><div class="stat-label">Active users supported</div><div class="stat-note">3MTT national platform</div></div>
+          <div><div class="stat-value">100+</div><div class="stat-label">Tickets resolved / month</div><div class="stat-note">app, backend, infra layers</div></div>
+          <div><div class="stat-value">80%+</div><div class="stat-label">First-contact resolution</div><div class="stat-note">verified quarterly</div></div>
+          <div><div class="stat-value">81%</div><div class="stat-label">CSAT score</div><div class="stat-note">trailing average</div></div>
+        </div>
+        <div class="status-footer">uptime: the platform's, and mine.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bo-strip">
+  <div class="container bo-inner">
+    <div class="bo-side build">
+      <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><line x1="7" y1="7" x2="7.01" y2="7"/><line x1="7" y1="17" x2="7.01" y2="17"/></svg>
+      <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg>
+      <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>
+      <span class="bo-label">BUILD</span>
+    </div>
+    <div class="bo-mid">same person, same shift</div>
+    <div class="bo-side operate">
+      <span class="bo-label">OPERATE</span>
+      <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14a9 9 0 0 1 18 0"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg>
+      <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 12 7 12 10 20 14 4 17 12 22 12"/></svg>
+      <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="8 12 11 15 16 9"/></svg>
+    </div>
+  </div>
+</section>
+
+<section class="about container" id="about">
+  <div class="reveal">
+    <div class="eyebrow"><span class="eyebrow-rule"></span>About</div>
+    <h2 class="section-title">From a repair shop in Nnewi to a 90,000-user platform</h2>
+  </div>
+  <div class="reveal d1 about-body">
+    <p>I started fixing machines before I could officially call it a job. In 2015, I was hanging around a computer repair shop in Nnewi after school — running diagnostics, doing repairs, learning what customers actually needed versus what they walked in asking for. When the owner traveled for a year, I ran the shop myself: inventory, repairs, sales, all of it. My colleagues started calling me "Manager." That's where the instinct came from — you don't get to say "not my problem" when someone's livelihood is sitting on your workbench.</p>
+    <p>University — Computer &amp; Robotics Education at the University of Nigeria — and a software engineering diploma at AltSchool Africa turned that instinct into a technical foundation: Node.js, Java, AWS. Since 2025 I've been running technical support for the Federal Ministry of Communications' 3MTT platform — 90,000+ learners, 100+ tickets a month — while taking backend contracts on the side. I'm currently finishing an M.Sc. in IT at Miva Open University.</p>
+    <div class="pull-quote"><p>Most people either build or maintain. I do both, on purpose.</p></div>
+  </div>
+</section>
+
+<section class="experience" id="experience">
+  <div class="container">
+    <div class="reveal">
+      <div class="eyebrow"><span class="eyebrow-rule"></span>Experience</div>
+      <h2 class="section-title">A timeline, not a highlight reel</h2>
+    </div>
+
+    <div class="timeline">
+      <div class="tl-item reveal">
+        <span class="tl-dot operate"></span>
+        <div class="tl-meta"><span class="tl-date operate">Jan 2025 — Present</span><span class="tag-pill operate">OPERATE</span></div>
+        <h3 class="tl-role">Technical Support Associate</h3>
+        <div class="tl-org">Federal Ministry of Communications / 3MTT</div>
+        <p class="tl-desc">First point of contact for a 90,000+ user national learning platform. Resolve 100+ tickets a month, write root-cause notes that stick, and built the team's knowledge base from a blank page.</p>
+      </div>
+      <div class="tl-item reveal d1">
+        <span class="tl-dot"></span>
+        <div class="tl-meta"><span class="tl-date">Aug 2025 — Nov 2025</span><span class="tag-pill build">BUILD</span></div>
+        <h3 class="tl-role">Backend Engineer, Contract</h3>
+        <div class="tl-org">Soccerates.com</div>
+        <p class="tl-desc">Designed and deployed AWS serverless infrastructure — Lambda, SAM CLI, CloudFormation — for a live football statistics platform, from local dev straight through to production.</p>
+      </div>
+      <div class="tl-item reveal d2">
+        <span class="tl-dot"></span>
+        <div class="tl-meta"><span class="tl-date">Sept 2025 — Jan 2026</span><span class="tag-pill build">BUILD</span></div>
+        <h3 class="tl-role">Junior Backend Engineer, Java</h3>
+        <div class="tl-org">Sysserve Solutions</div>
+        <p class="tl-desc">Maintained and refactored a Java/Struts2 ERP system handling fleet scheduling and inventory for enterprise logistics clients.</p>
+      </div>
+      <div class="tl-item reveal d3">
+        <span class="tl-dot"></span>
+        <div class="tl-meta"><span class="tl-date">May 2025 — Sept 2025</span><span class="tag-pill build">BUILD</span></div>
+        <h3 class="tl-role">Backend Engineering Intern</h3>
+        <div class="tl-org">Belsoft Systems</div>
+        <p class="tl-desc">Built REST APIs in Node.js/NestJS with JWT auth and role-based access, containerized services with Docker, set up CI/CD in GitHub Actions.</p>
+      </div>
+      <div class="tl-item reveal d4">
+        <span class="tl-dot operate"></span>
+        <div class="tl-meta"><span class="tl-date operate">Jun 2023 — Aug 2024</span><span class="tag-pill operate">OPERATE</span></div>
+        <h3 class="tl-role">Backend &amp; Operations Support</h3>
+        <div class="tl-org">Home Language International</div>
+        <p class="tl-desc">Maintained backend services for a live education platform and ran client/order support through WooCommerce and Bitrix24 — the e-commerce side of keeping a platform alive.</p>
+      </div>
+      <div class="tl-item reveal d5">
+        <span class="tl-dot operate"></span>
+        <div class="tl-meta"><span class="tl-date operate">2016 — 2017</span><span class="tag-pill operate">OPERATE</span></div>
+        <h3 class="tl-role">Hardware &amp; Network Support, Secondment</h3>
+        <div class="tl-org">Ibeto Group</div>
+        <p class="tl-desc">LAN maintenance and hardware troubleshooting across a multi-site industrial facility, worked alongside running the repair shop.</p>
+      </div>
+      <div class="tl-item reveal d6">
+        <span class="tl-dot operate"></span>
+        <div class="tl-meta"><span class="tl-date operate">Aug 2015 — Jan 2018</span><span class="tag-pill operate">OPERATE</span></div>
+        <h3 class="tl-role">Hardware Technician &amp; Shop Manager</h3>
+        <div class="tl-org">Independent Repair &amp; Sales Shop, Nnewi</div>
+        <p class="tl-desc">Ran a computer repair and sales shop solo for a year — inventory, repairs, customer consulting. Where the troubleshooting habit actually started.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="skills container" id="skills">
+  <div class="reveal">
+    <div class="eyebrow"><span class="eyebrow-rule"></span>Toolset</div>
+    <h2 class="section-title">What I build with, what I operate with</h2>
+  </div>
+  <div class="skills-grid">
+    <div class="reveal">
+      <div class="skills-head build">
+        <svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><line x1="7" y1="7" x2="7.01" y2="7"/><line x1="7" y1="17" x2="7.01" y2="17"/></svg>
+        BUILD
+      </div>
+      <div class="pill-grid">
+        <div class="skill-pill">Node.js / NestJS / Express</div>
+        <div class="skill-pill">TypeScript &amp; JavaScript</div>
+        <div class="skill-pill">Java (Struts2)</div>
+        <div class="skill-pill">PHP (Laravel)</div>
+        <div class="skill-pill">AWS — Lambda, IAM, SSM, CloudFormation</div>
+        <div class="skill-pill">Docker &amp; CI/CD (GitHub Actions)</div>
+        <div class="skill-pill">MySQL / PostgreSQL / MongoDB</div>
+        <div class="skill-pill">Redis, RabbitMQ, BullMQ</div>
+        <div class="skill-pill">REST API design, JWT / OAuth</div>
+        <div class="skill-pill">Git</div>
+      </div>
+    </div>
+    <div class="reveal d1">
+      <div class="skills-head operate">
+        <svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14a9 9 0 0 1 18 0"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg>
+        OPERATE
+      </div>
+      <div class="pill-grid">
+        <div class="skill-pill">Zendesk / Jira Service Mgmt / Zoho Desk</div>
+        <div class="skill-pill">Bitrix24 CRM / WooCommerce</div>
+        <div class="skill-pill">Incident triage &amp; root-cause analysis</div>
+        <div class="skill-pill">SLA management</div>
+        <div class="skill-pill">Knowledge base authoring</div>
+        <div class="skill-pill">Prometheus &amp; Grafana monitoring</div>
+        <div class="skill-pill">Windows &amp; Linux administration</div>
+        <div class="skill-pill">User access &amp; permissions</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="projects" id="projects">
+  <div class="container">
+    <div class="reveal">
+      <div class="eyebrow"><span class="eyebrow-rule"></span>Selected work</div>
+      <h2 class="section-title">Projects</h2>
+    </div>
+    <div class="proj-grid">
+      <div class="proj-card reveal">
+        <div class="proj-top">
+          <h3 class="proj-title">3MTT AI Learning Platform</h3>
+          <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5C6A83" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="6 9 10 12 6 15"/><line x1="12" y1="15" x2="16" y2="15"/></svg>
+        </div>
+        <div class="proj-meta">Solo build — React, Node.js</div>
+        <p class="proj-desc">Fellows pick a track, get AI-generated lessons, and play knowledge games solo or against peers, with performance metrics after every session. Built end-to-end and handed over to 3MTT for the national programme.</p>
+        <div class="proj-tags"><span class="tag-pill">React</span><span class="tag-pill">Node.js</span><span class="tag-pill">AI-generated content</span><span class="tag-pill">Full lifecycle</span></div>
+        <div class="proj-foot">case study &amp; code walkthrough available on request</div>
+      </div>
+      <div class="proj-card reveal d1">
+        <div class="proj-top">
+          <h3 class="proj-title">HemoBridge</h3>
+          <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5C6A83" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="6 9 10 12 6 15"/><line x1="12" y1="15" x2="16" y2="15"/></svg>
+        </div>
+        <div class="proj-meta">Backend team lead — TypeScript, Express</div>
+        <p class="proj-desc">Real-time blood donation matching platform connecting donors and hospitals during emergencies. Led the backend team through architecture, build, and delivery.</p>
+        <div class="proj-tags"><span class="tag-pill">TypeScript</span><span class="tag-pill">Express</span><span class="tag-pill">Team lead</span><span class="tag-pill">Real-time matching</span></div>
+        <div class="proj-foot">case study &amp; code walkthrough available on request</div>
+      </div>
+      <div class="proj-card reveal d2">
+        <div class="proj-top">
+          <h3 class="proj-title">Soccerates.com Infrastructure</h3>
+          <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5C6A83" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="6 9 10 12 6 15"/><line x1="12" y1="15" x2="16" y2="15"/></svg>
+        </div>
+        <div class="proj-meta">Contract — AWS serverless</div>
+        <p class="proj-desc">Designed and deployed the full AWS serverless backend for a live football statistics platform: Lambda, SAM CLI, CloudFormation, IAM, from local dev to production.</p>
+        <div class="proj-tags"><span class="tag-pill">AWS Lambda</span><span class="tag-pill">Serverless</span><span class="tag-pill">CI/CD</span><span class="tag-pill">Live data</span></div>
+        <div class="proj-foot">case study &amp; code walkthrough available on request</div>
+      </div>
+      <div class="proj-card reveal d3">
+        <div class="proj-top">
+          <h3 class="proj-title">POS Backend</h3>
+          <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5C6A83" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="6 9 10 12 6 15"/><line x1="12" y1="15" x2="16" y2="15"/></svg>
+        </div>
+        <div class="proj-meta">Node.js / NestJS</div>
+        <p class="proj-desc">Built a live point-of-sale system handling real daily transactions for an active small business — database models, API layer, and authentication designed from scratch.</p>
+        <div class="proj-tags"><span class="tag-pill">NestJS</span><span class="tag-pill">MySQL</span><span class="tag-pill">Auth design</span><span class="tag-pill">Production transactions</span></div>
+        <div class="proj-foot">case study &amp; code walkthrough available on request</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="credentials container" id="credentials">
+  <div class="reveal">
+    <div class="eyebrow teal"><span class="eyebrow-rule"></span>Education</div>
+    <h2 class="cred-title">Formal training</h2>
+    <div class="cred-list">
+      <div class="cred-row">
+        <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5-10-5z"/><path d="M6 11.5V17c0 1.5 3 3 6 3s6-1.5 6-3v-5.5"/></svg>
+        <div><div class="cred-name">M.Sc. Information Technology</div><div class="cred-org">Miva Open University</div><div class="cred-note">in progress</div></div>
+      </div>
+      <div class="cred-row">
+        <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5-10-5z"/><path d="M6 11.5V17c0 1.5 3 3 6 3s6-1.5 6-3v-5.5"/></svg>
+        <div><div class="cred-name">B.Sc. Computer &amp; Robotics Education</div><div class="cred-org">University of Nigeria, Nsukka</div><div class="cred-note">2017 – 2023</div></div>
+      </div>
+      <div class="cred-row">
+        <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5-10-5z"/><path d="M6 11.5V17c0 1.5 3 3 6 3s6-1.5 6-3v-5.5"/></svg>
+        <div><div class="cred-name">Software Engineering Diploma</div><div class="cred-org">AltSchool Africa</div><div class="cred-note">2024 – 2025</div></div>
+      </div>
+      <div class="cred-row">
+        <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5-10-5z"/><path d="M6 11.5V17c0 1.5 3 3 6 3s6-1.5 6-3v-5.5"/></svg>
+        <div><div class="cred-name">Virtual Assistant Professional Training</div><div class="cred-org">ALX Africa</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="reveal d1">
+    <div class="eyebrow amber"><span class="eyebrow-rule"></span>Recognition</div>
+    <h2 class="cred-title">Outside the day job</h2>
+    <div class="cred-list">
+      <div class="cred-row">
+        <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5-10-5z"/><path d="M6 11.5V17c0 1.5 3 3 6 3s6-1.5 6-3v-5.5"/></svg>
+        <div><div class="cred-name">VEX Robotics National Training Initiative</div><div class="cred-desc">Trained 100+ teachers across Nigeria's FCT on STEM/robotics tools and delivery methods.</div></div>
+      </div>
+      <div class="cred-row">
+        <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><polyline points="8.5 13.5 7 22 12 19 17 22 15.5 13.5"/></svg>
+        <div><div class="cred-name">CARISCA Supply Chain Research — Co-author</div><div class="cred-desc">Applied Dijkstra's algorithm and Travelling Salesman Problem modelling to real logistics optimization challenges.</div></div>
+      </div>
+      <div class="cred-row">
+        <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="8 12 11 15 16 9"/></svg>
+        <div><div class="cred-name">GenAI Quiz &amp; Learning App</div><div class="cred-desc">Won cohort demo day for an AI-powered quiz tool built end-to-end.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="container contact-inner">
+    <div class="reveal">
+      <div class="eyebrow"><span class="eyebrow-rule"></span>Contact</div>
+      <h2 class="contact-title">Let's talk</h2>
+      <p class="contact-copy">Open to remote backend engineering roles, technical support positions, or anything that needs someone comfortable owning both sides of the ticket.</p>
+      <div class="btn-row">
+        <a href="mailto:samigolden@outlook.com" class="cta-primary">
+          <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><polyline points="3 7 12 13 21 7"/></svg>
+          Email me
+        </a>
+        <a href="https://linkedin.com/in/samuelmadu" target="_blank" rel="noreferrer" class="cta-secondary">
+          <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="7" y1="10" x2="7" y2="17"/><circle cx="7" cy="6.5" r="1"/><path d="M11 17v-4.5c0-1.5 1-2.5 2.5-2.5s2.5 1 2.5 2.5V17"/><line x1="11" y1="10" x2="11" y2="17"/></svg>
+          LinkedIn
+        </a>
+        <button class="cta-secondary" id="copyBtn">
+          <svg class="icon" id="copyIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <svg class="icon" id="checkIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><polyline points="20 6 9 17 4 12"/></svg>
+          <span id="copyLabel">Copy email</span>
+        </button>
+      </div>
+      <div class="contact-details">
+        <span>
+          <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><polyline points="3 7 12 13 21 7"/></svg>
+          samigolden@outlook.com
+        </span>
+        <span>
+          <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.4 2.1L8.1 9.7a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.4c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2.1z"/></svg>
+          +234 705 099 8109
+        </span>
+        <span>
+          <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Abuja, Nigeria — remote-ready
+        </span>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bar">
+    <div class="container footer-row">
+      <span>© 2026 Samuel Madu — built by hand, debugged in production.</span>
+      <span>Abuja, Nigeria</span>
+    </div>
+  </div>
+</section>
+
+<script>
+  // scroll reveal
+  var revealEls = document.querySelectorAll('.reveal:not(.visible)');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach(function (el) { io.observe(el); });
+  } else {
+    revealEls.forEach(function (el) { el.classList.add('visible'); });
+  }
+
+  // mobile menu
+  var menuBtn = document.getElementById('menuBtn');
+  var mobileMenu = document.getElementById('mobileMenu');
+  var iconOpen = document.getElementById('menuIconOpen');
+  var iconClose = document.getElementById('menuIconClose');
+  menuBtn.addEventListener('click', function () {
+    var isOpen = mobileMenu.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    iconOpen.style.display = isOpen ? 'none' : 'block';
+    iconClose.style.display = isOpen ? 'block' : 'none';
+  });
+  mobileMenu.querySelectorAll('a').forEach(function (a) {
+    a.addEventListener('click', function () {
+      mobileMenu.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+      iconOpen.style.display = 'block';
+      iconClose.style.display = 'none';
+    });
+  });
+
+  // copy email
+  var copyBtn = document.getElementById('copyBtn');
+  var copyIcon = document.getElementById('copyIcon');
+  var checkIcon = document.getElementById('checkIcon');
+  var copyLabel = document.getElementById('copyLabel');
+  copyBtn.addEventListener('click', function () {
+    if (!navigator.clipboard) return;
+    navigator.clipboard.writeText('samigolden@outlook.com').then(function () {
+      copyIcon.style.display = 'none';
+      checkIcon.style.display = 'block';
+      copyLabel.textContent = 'Copied';
+      setTimeout(function () {
+        copyIcon.style.display = 'block';
+        checkIcon.style.display = 'none';
+        copyLabel.textContent = 'Copy email';
+      }, 2000);
+    }).catch(function () { /* mailto CTA still works */ });
+  });
+</script>
+
+</body>
+</html>
